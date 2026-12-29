@@ -9,8 +9,7 @@ Public composite GitHub Action, on the Marketplace as `readme-kit`, that turns o
 ## Run and check
 
 ```
-uv run --no-project --with pytest==9.1.1 --with pyyaml==6.0.3 pytest -v
-uvx ruff@0.17.1 check .
+uv run scripts/check.py    # ruff and pytest
 uv run --no-project --with pyyaml==6.0.3 python readme_kit.py --config profile.example.yml --output-dir examples
 ```
 
@@ -18,7 +17,7 @@ The render downloads icons and logos, so it needs network. `tests/conftest.py` b
 
 ## Not visible in the code
 
-- The `ruff`, `pytest` and `pyyaml` pins sit in `run:` lines, which Renovate does not read; bump them by hand. The PyYAML pin appears in `action.yml`, `ci.yml`, the README, `CONTRIBUTING.md` and this file, so bump them together. There is no ruff config on purpose.
+- CI runs `scripts/check.py` on Python 3.12, 3.13 and 3.14. The `ruff`, `pytest` and `pyyaml` pins sit in its header, which Renovate does not read; bump them by hand. The PyYAML pin also appears in `action.yml`, `scripts/benchmark.py`, the README, `CONTRIBUTING.md` and this file, so bump them together. There is no ruff config on purpose.
 - Re-render `examples/` whenever a card or `profile.example.yml` changes. The unit test and CI compare only file names, so stale colours or layout pass both.
 - `docs/diagrams/pipeline.yaml` is the orrery spec behind the README figure. Never hand-edit `pipeline-dark.svg` or `pipeline-light.svg`: change the spec and re-render from an LF copy of it (the SVGs embed the spec, and CRLF adds `&#13;` to every line). `orrery verify docs/diagrams/pipeline.yaml` fails when an `evidence:` line has moved.
 - The designs came from the profile repo's renderer, which has since moved to a newer look (`scripts/kit.py`, `scripts/cards/`); these cards do not follow it by themselves.
