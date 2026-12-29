@@ -4,13 +4,13 @@ This repo is a composite GitHub Action that turns one `profile.yml` into a match
 
 ## Setup
 
-The runtime is the Python standard library plus PyYAML 6.0.3. Lint and tests run with [uv](https://docs.astral.sh/uv/), which installs the pinned ruff, pytest and PyYAML by itself.
+The runtime is the Python standard library plus PyYAML 6.0.5. Lint and tests run with [uv](https://docs.astral.sh/uv/), which installs the pinned ruff, pytest and PyYAML by itself.
 
 ## Before you open a PR
 
 CI (`.github/workflows/ci.yml`) runs two jobs on every push to `main` and every pull request:
 
-- `check`: `scripts/check.py`, which runs `ruff check .` and `pytest -v`, on Python 3.12, 3.13 and 3.14
+- `check`: `scripts/check.py`, which runs `ruff check .` and `pytest -v`, on Python 3.12 to 3.15
 - `action`: runs `action.yml` from the checkout on `profile.example.yml` with live downloads into `ci-out/`, then asserts the `files` output equals the SVGs on disk plus `snippet.md`, every SVG parses, every button has its icon, a tile logo was inlined, and `ci-out/` holds the same card names as `examples/`. It then runs `commit` and `branch` against a bare repository on the runner (with live GitHub stats from `tests/live-stats.yml`) and checks what was pushed
 
 Run the first one locally:
@@ -22,7 +22,7 @@ uv run scripts/check.py
 After changing a card or `profile.example.yml`, re-render the gallery (this needs network for icons and logos) and commit the result:
 
 ```bash
-uv run --no-project --with pyyaml==6.0.3 python readme_kit.py --config profile.example.yml --output-dir examples
+uv run --no-project --with pyyaml==6.0.5 python readme_kit.py --config profile.example.yml --output-dir examples
 ```
 
 The tests and the CI job compare only file names, so a color or layout change with a stale `examples/` passes both. Re-render anyway.

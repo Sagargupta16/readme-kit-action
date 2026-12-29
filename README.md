@@ -353,7 +353,7 @@ What v1 does not do, so you know before you install it:
 - **Paths stay in the working directory.** `config` and `output-dir` are resolved, and one
   that lands outside the working directory (the checkout on a runner) through `..`, an
   absolute path or a symlink fails the run before anything is read or written.
-- **Pinned dependency.** Python standard library plus PyYAML 6.0.3, installed as a pinned
+- **Pinned dependency.** Python standard library plus PyYAML 6.0.5, installed as a pinned
   wheel (`--only-binary :all:`) and read with `yaml.safe_load`.
 - **Self-contained output.** No scripts, no external fonts or images, CSS and SMIL
   animation only. GitHub serves README images through `<img>`, where scripts never run.
@@ -373,17 +373,17 @@ The tests need no network: every download is replaced by canned bytes.
 uv run scripts/check.py
 
 # re-render the gallery after changing a card or the example profile
-uv run --no-project --with pyyaml==6.0.3 python readme_kit.py --config profile.example.yml --output-dir examples
+uv run --no-project --with pyyaml==6.0.5 python readme_kit.py --config profile.example.yml --output-dir examples
 
 # the Numbers table (needs network for the first render)
-uv run --no-project --python 3.13 --with pyyaml==6.0.3 python scripts/benchmark.py
+uv run --no-project --python 3.13 --with pyyaml==6.0.5 python scripts/benchmark.py
 ```
 
 The same flags work locally: `--commit`, `--branch <name>` (set `GITHUB_REPOSITORY` to
 `owner/repo` first) and `--commit-message`. Live stats read `GITHUB_TOKEN` when it is set
 and go unauthenticated otherwise, which GitHub limits to 60 requests an hour.
 
-CI runs `scripts/check.py` on Python 3.12, 3.13 and 3.14, and a second job that runs
+CI runs `scripts/check.py` on Python 3.12 to 3.15, and a second job that runs
 `action.yml` itself on `profile.example.yml` with live downloads. That job fails if the
 `files` output does not match what is on disk, if any SVG does not parse, if a button
 came out without its icon, or if `examples/` no longer holds the same set of cards. It

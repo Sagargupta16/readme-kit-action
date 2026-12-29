@@ -57,7 +57,7 @@ runs:
     - name: Install PyYAML
       shell: bash
       run: |
-        "${{ steps.python.outputs.python-path }}" -m pip install --quiet --only-binary :all: pyyaml==6.0.3
+        "${{ steps.python.outputs.python-path }}" -m pip install --quiet --only-binary :all: pyyaml==6.0.5
 
     - name: Render cards
       id: render

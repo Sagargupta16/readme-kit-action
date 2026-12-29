@@ -1,6 +1,6 @@
 """Measure readme-kit on profile.example.yml and print the README's numbers table.
 
-    uv run --no-project --with pyyaml==6.0.3 python scripts/benchmark.py [--runs 50]
+    uv run --no-project --with pyyaml==6.0.5 python scripts/benchmark.py [--runs 50]
 
 One live pass fetches every icon and logo and keeps the bytes. The timed passes then
 replay those bytes, so the render time is the code's, not the network's.
