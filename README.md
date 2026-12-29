@@ -369,11 +369,8 @@ Pin the action to a full commit SHA and keep the version in a trailing comment:
 The tests need no network: every download is replaced by canned bytes.
 
 ```bash
-# tests
-uv run --no-project --with pytest==9.1.1 --with pyyaml==6.0.3 pytest -v
-
-# lint (ruff's full default ruleset, no config)
-uvx ruff@0.17.1 check .
+# lint (ruff's full default ruleset, no config) and tests
+uv run scripts/check.py
 
 # re-render the gallery after changing a card or the example profile
 uv run --no-project --with pyyaml==6.0.3 python readme_kit.py --config profile.example.yml --output-dir examples
@@ -386,7 +383,7 @@ The same flags work locally: `--commit`, `--branch <name>` (set `GITHUB_REPOSITO
 `owner/repo` first) and `--commit-message`. Live stats read `GITHUB_TOKEN` when it is set
 and go unauthenticated otherwise, which GitHub limits to 60 requests an hour.
 
-CI runs ruff on Python 3.13, pytest on 3.12, 3.13 and 3.14, and a third job that runs
+CI runs `scripts/check.py` on Python 3.12, 3.13 and 3.14, and a second job that runs
 `action.yml` itself on `profile.example.yml` with live downloads. That job fails if the
 `files` output does not match what is on disk, if any SVG does not parse, if a button
 came out without its icon, or if `examples/` no longer holds the same set of cards. It

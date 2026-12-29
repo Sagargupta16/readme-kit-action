@@ -9,22 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-      # Versions pinned deliberately: ruff 0.16.0 grew its default ruleset from 59
-      # rules to 413, which turned an unchanged tree red in a sibling repo. Bump by
-      # hand, Renovate does not read versions inside a `run:` block.
-      - name: Install ruff
-        run: "pip install --only-binary :all: ruff==0.17.1"
-      - name: Lint
-        run: ruff check .
-
-  test:
+  check:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -33,19 +18,16 @@ jobs:
         python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: ${{ matrix.python-version }}
-      # Same PyYAML pin as action.yml, so the tests run against what consumers get.
-      - name: Install pytest and PyYAML
-        run: "pip install --only-binary :all: pytest==9.1.1 pyyaml==6.0.3"
-      - name: Test
-        run: pytest -v
+          cache-dependency-glob: scripts/check.py
+      - name: Check (ruff and pytest)
+        run: uv run --python ${{ matrix.python-version }} scripts/check.py
 
   action:
     # The only job that runs action.yml itself, with live icon and logo downloads.
-    # Lint and test never load it, so a broken output mapping or install step
-    # would pass both of them.
+    # The check never loads it, so a broken output mapping or install step
+    # would pass it.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
