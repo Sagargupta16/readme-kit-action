@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.12,<3.15"
-# dependencies = ["pytest==9.1.1", "pyyaml==6.0.3", "ruff==0.17.1"]
+# requires-python = ">=3.12"
+# dependencies = ["pytest==9.1.1", "pyyaml==6.0.5", "ruff==0.17.1"]
 #
 # [tool.uv]
 # no-build = true # wheels only: no package code runs at install
@@ -11,8 +11,7 @@
 
 The pins above are bumped by hand: Renovate reads a script header only when its config
 names the file, and a ruff release that grows the default ruleset can turn an unchanged
-tree red. PyYAML is the pin of action.yml, so the tests run against what consumers get;
-that version has no wheel for Python 3.15.
+tree red. PyYAML is the pin of action.yml, so the tests run against what consumers get.
 """
 
 from __future__ import annotations
