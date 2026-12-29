@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows
 - PyYAML 6.0.3 -> 6.0.5, the version that reads your `profile.yml`. It fixes a denial of
   service: a crafted base-60 number could keep the parser busy (CVE-2026-142207, which
   affects every version up to 6.0.4). It also ships wheels for Python 3.15.
+  Two rare ways to write merge keys read differently now. With two `<<` lines in one
+  entry, only the last one counts. In `<<: [*a, *b]` where both merge the same third
+  anchor, a value that `b` overrides now wins over the shared one. One `<<` per entry
+  reads as before.
 
 ### Changed
 
