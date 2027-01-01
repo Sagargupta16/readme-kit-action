@@ -96,6 +96,14 @@ def test_token_is_sent_only_when_set(api, monkeypatch):
     assert "Authorization" not in api[1][1]
 
 
+def test_token_loses_the_line_break_that_would_print_it(monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "t0ken\r\n")
+
+    client = github.Client.from_env("ada")
+
+    assert client.headers["Authorization"] == "Bearer t0ken"
+
+
 def test_user_defaults_to_the_repository_owner(api, monkeypatch):
     monkeypatch.setenv("GITHUB_REPOSITORY_OWNER", "ada")
 

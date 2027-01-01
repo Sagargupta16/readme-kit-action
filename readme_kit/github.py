@@ -30,7 +30,9 @@ class Client:
     @classmethod
     def from_env(cls, user: str) -> Client:
         """A client that uses $GITHUB_TOKEN when it is set, as it is for the action."""
-        return cls(user, os.environ.get("GITHUB_TOKEN") or None)
+        # a line break makes http.client reject the header and quote the token in its error
+        token = "".join(os.environ.get("GITHUB_TOKEN", "").split())
+        return cls(user, token or None)
 
     def get(self, path: str) -> object:
         if path not in self.cache:

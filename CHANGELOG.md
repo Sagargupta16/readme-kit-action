@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.5] - 2027-01-01
+
+### Security
+
+- A `token` that ends in a line break no longer shows up in the log. The request failed
+  and the warning quoted the whole `Authorization` header; the spaces and line breaks are
+  now removed from the token, so the live numbers are read as usual.
+
 ## [1.1.4] - 2026-12-29
 
 ### Security
