@@ -4,8 +4,6 @@
 
 Public composite GitHub Action, on the Marketplace as `readme-kit`, that turns one `profile.yml` into a set of animated SVG cards for a profile README. Consumers run `Sagargupta16/readme-kit-action@v1`.
 
-`main` is at 1.1.4, but the latest release and the `v1` tag are still 1.1.3 (checked 2026-12-29).
-
 ## Run and check
 
 ```
